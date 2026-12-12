@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who's Doing the Thinking?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#241629;--ink:#fbf6fa;--soft:#cdbfd3;--rose:#ff8fa3;--dusk:#8f7aa8;--rule:#3d2c44}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:10px max(5vw,16px)}
+nav strong{font-family:"Inter Tight",sans-serif;font-weight:600;margin-right:auto}
+nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--ink)}
+h1,h2,h3{font-family:"Inter Tight",sans-serif;text-wrap:balance;letter-spacing:-.02em;margin:0}
+h1{font-weight:300;font-size:clamp(44px,7vw,80px);line-height:1.02}
+h2{font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin-bottom:20px}
+h3{font-weight:600;font-size:20px;line-height:1.25;margin-bottom:8px}
+.sub{font-size:clamp(18px,2vw,22px);color:var(--soft);max-width:62ch;margin:16px 0 6px}
+.by{font-size:15px;color:var(--soft);margin:0}
+.label{font-size:15px;color:var(--rose);font-weight:600;margin:0 0 6px}
+.cap{font-size:14px;color:var(--soft);margin:12px 0 0;line-height:1.5}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--rose);color:#1a0f1f;font-weight:600;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:360px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--rule)}
+.dots i.on{background:var(--rose)}
+.big{font:300 clamp(56px,8vw,96px)/1 "Inter Tight",sans-serif;margin:0}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:20px;margin-top:32px}
+.why div{border-top:1px solid var(--rule);padding-top:14px;font-size:16px;color:var(--soft)}
+.why b{display:block;color:var(--ink);font-family:"Inter Tight",sans-serif;font-size:19px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.text p{margin:0 0 16px;max-width:68ch}
+.text .stance-p{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.alt .text .stance-p{background:var(--bg)}
+.aside{display:grid;gap:22px}
+.q{border-left:3px solid var(--rose);padding:4px 0 4px 20px;margin:0}
+.q p{margin:0 0 8px;font-family:"Inter Tight",sans-serif;font-size:20px;line-height:1.35}
+.rq{background:color-mix(in srgb,var(--rose) 12%,var(--bg));border:1px solid var(--rose);border-radius:12px;padding:18px 20px;margin:8px 0 18px}
+.rq p{margin:0;font-family:"Inter Tight",sans-serif;font-size:21px;line-height:1.35}
+.thesis{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--bg2)}
+.thesis p{margin:0}
+.terms{display:grid;gap:14px}
+.term{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.term p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px;background:var(--bg)}
+.alt .card{background:var(--bg)}
+.band:not(.alt) .card{background:var(--bg2)}
+.flow{display:grid;gap:10px}
+.step{border:1px solid var(--rule);border-radius:10px;padding:12px 16px;background:var(--bg)}
+.step.key{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 12%,var(--bg))}
+.step b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px}
+.step span{color:var(--soft);font-size:15px}
+.arrow{color:var(--dusk);text-align:center;font-size:22px;line-height:1}
+.mod{border:1px dashed var(--dusk);border-radius:10px;padding:12px 16px;font-size:15px;color:var(--soft)}
+.mod b{color:var(--ink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg2);stroke-width:4px}
+.bars{display:grid;gap:12px}
+.bar h3{font-size:16px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:6px}
+.track{height:14px;background:var(--rule);border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px;background:var(--dusk)}
+.fill.hot{background:var(--rose)}
+.row b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vs .card h3{font-size:17px}
+.vs ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft);line-height:1.5}
+.common{grid-column:1/-1;border-color:var(--rose)}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:16px}
+.src .card p{margin:0 0 8px;font-size:15px}
+.kind{font-size:13px;color:var(--dusk);font-weight:600;margin:0 0 6px}
+.meta{color:var(--soft);font-size:14px}
+.src a{overflow-wrap:anywhere;font-size:15px}
+.cited p{padding-left:2em;text-indent:-2em;margin:0 0 14px;font-size:16px;max-width:90ch}
+.cited a{overflow-wrap:anywhere}
+.refl p{max-width:72ch;margin:0 0 16px}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:860px){.grid,.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav{position:static}body{font-size:16px}.vs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:8.5em minmax(0,1fr) 2.6em;font-size:13px}nav strong{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw{animation:none!important;stroke-dashoffset:0!important}}
+.draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:d 1.4s ease-out .2s forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<strong>Who's Doing the Thinking?</strong>
+<a href="#why">Why it matters</a>
+<a href="#background">Background</a>
+<a href="#p1">Perspectives</a>
+<a href="#conclusion">Conclusion</a>
+<a href="#sources">Sources</a>
+<a href="#works-cited">Works Cited</a>
+<a href="#reflection">Reflection</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<h1>Who's Doing the Thinking?</h1>
+<p class="sub">How generative AI can weaken or strengthen college students' critical thinking, and why the difference depends on how we use it</p>
+<p class="by">Preet Arora · College Writing · Dr. Hebatalla Elkhateeb · Rutgers University · Fall 2026</p>
+<div class="hero">
+<div>
+<p class="big">86%</p>
+<p style="font-size:20px;margin:8px 0 14px;max-width:30ch">of students in a 2024 survey of 3,839 students across 16 countries use AI in their studies.</p>
+<p class="cap">Source: Digital Education Council Global AI Student Survey, reported by <a href="https://campustechnology.com/articles/2024/08/28/survey-86-of-students-already-use-ai-in-their-studies.aspx">Campus Technology</a> and cited by <a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">PBS NewsHour</a>.</p>
+<p style="margin-top:22px"><a class="btn" href="#why">Read the essay</a></p>
+</div>
+<div class="dots" id="dots" role="img" aria-label="86 of 100 dots filled: 86 percent of students use AI"></div>
+</div>
+<div class="why">
+<div><b>The skills at stake</b>Questioning, evaluating and explaining are what college is meant to build, and what AI can now imitate.</div>
+<div><b>"Cognitive musculature"</b>Sarkar warns that everyday thinking tasks keep our minds strong. Hand them to AI and that strength can fade.</div>
+<div><b>Why I care</b>As a future CPA, my career depends on analyzing, catching mistakes and justifying my work.</div>
+</div>
+</div></header>
+
+<section class="band alt" id="why"><div class="wrap grid">
+<div class="text">
+<p class="label">Introduction</p>
+<h2>Why this question matters</h2>
+<p>With a chatbot able to write an essay in minutes, what are students meant to be learning? A 2024 <a href="https://campustechnology.com/articles/2024/08/28/survey-86-of-students-already-use-ai-in-their-studies.aspx">Digital Education Council survey</a> of 3,839 students in 16 countries found that 86% of college students currently utilise AI such as ChatGPT, Claude and Gemini for their studies (<a href="https://campustechnology.com/articles/2024/08/28/survey-86-of-students-already-use-ai-in-their-studies.aspx">Kelly</a>; <a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">de Sam Lazaro</a>). AI researcher Advait Sarkar warns that "everyday opportunities for exercising our creativity, our critical thinking and our memory are essential for protecting our cognitive musculature" (<a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">Sarkar</a>). As an accounting student at Rutgers Business School with aspirations to be a CPA, I will need exactly those skills: analyzing, identifying mistakes, and justifying my work.</p><p>Educators can be divided on this. Philosophy professor Megan Fritts bans AI because "if I'm reading the writings of ChatGPT, instead of my students, I have lost the very best tool that I have to see if I am being effective in my capacity as an instructor or not" (<a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">de Sam Lazaro</a>). Others believe students will use AI anyway, so universities should teach them to use it well.</p><p>I had initially assumed that AI would result in students becoming more lazy. However, my sources have shown me that it is not solely AI usage which is problematic. Students’ approaches to AI are key.</p>
+<div class="rq"><p class="label">Research question</p><p>This raises a key question: at what stage does AI stop aiding students' critical thinking and start substituting for it?</p></div>
+<div class="thesis"><p class="label">My thesis</p><p>Although generative AI does not inherently impede students’ analysis, it can do so if students cease to analyse their own work and begin to rely on AI to provide finished work. Thus, universities should not completely prohibit or naively allow AI. Instead, they should re-shape their teaching to firstly encourage students to analyse, and then use AI to further analyse, interrogate and build upon their analysis.</p></div>
+</div>
+<div class="aside">
+<blockquote class="q"><p>"Everyday opportunities for exercising our creativity, our critical thinking and our memory are essential for protecting our cognitive musculature."</p><p class="cap">Advait Sarkar, <a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">TED Talk</a></p></blockquote>
+<blockquote class="q"><p>"If I'm reading the writings of ChatGPT, instead of my students, I have lost the very best tool that I have to see if I am being effective."</p><p class="cap">Megan Fritts, philosophy professor, <a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">PBS NewsHour</a></p></blockquote>
+</div>
+</div></section>
+
+<section class="band" id="background"><div class="wrap grid">
+<div class="text">
+<p class="label">Background</p>
+<h2>AI arrives on campus</h2>
+<p>Students can now use generative AI such as ChatGPT to produce new material based on a question. This year’s college seniors are "the first to have spent nearly their entire college career in the age of generative A.I." (<a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">de Sam Lazaro</a>). Critical thinking is the ability to analyse, assess and synthesize information (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>). Sarkar warns that in "the age of outsourced reason," people have "become intellectual tourists. In our own work, we visit ideas. We don't inhabit them" (<a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">Sarkar</a>). Researchers call the extreme version of this AI dependence: relying on AI so heavily that independent learning and critical thinking start to suffer (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>). Researchers also describe two mindsets students can bring to their work. Outcome orientation is concerned with the end result, and process orientation is concerned with the learning process (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>).</p>
+</div>
+<div class="aside terms" aria-label="Key terms">
+<div class="term"><h3>Critical thinking</h3><p>The ability to analyze, assess and synthesize information.</p></div>
+<div class="term"><h3>Outsourced reason</h3><p>Sarkar's name for an age in which people hand their thinking to machines and become "intellectual tourists."</p></div>
+<div class="term"><h3>AI dependence</h3><p>Relying on AI so heavily that independent learning and critical thinking start to suffer.</p></div>
+<div class="term"><h3>Outcome vs. process orientation</h3><p>Focusing on the end result, versus focusing on the learning along the way.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="p1"><div class="wrap grid">
+<div class="text">
+<p class="label">Perspective 1</p>
+<h2>When AI does the thinking, students stop thinking</h2>
+<p>Students increasingly delegate their ability to question, analyze and assess to AI, often without recognizing it. In a survey, Yuan, Liu and Yang found that students who relied more on AI reported lower creativity. In two follow-up experiments, students told to rely heavily on ChatGPT produced less creative work, and weaker critical thinking helped explain the drop. The authors conclude that "critical thinking is a central pathway through which AI dependence undermines creativity" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>). <a href="#fig1">As Figure 1 shows</a>, critical thinking is the link that breaks first; protect it, and creativity is protected too. People who regularly fail to question AI responses will find that “creativity quietly diminishes” (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>).</p>
+<p>Other studies have also found that "higher AI usage intensity is associated with increased perceived learning gains but reduced critical thinking independence" (<a href="https://journals.lagh-univ.dz/index.php/jskp/article/view/4562/4645">Benabbes et al.</a>). The word "perceived" matters: students feel they are learning more even as their independent thinking declines. Furthermore, a study of 398 undergraduates showed that those that commonly use AI have poorer skills at analysing and assessing. Again, top performing students were most affected by this (<a href="https://doi.org/10.1016/j.tsc.2026.102385">Galindo-Domínguez et al.</a>).</p><p>This is also seen in <a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">Advait Sarkar’s TED Talk</a>. People who have greater faith in AI over themselves are less likely to think critically and act as “middle managers” for their own minds (<a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">Sarkar</a>). Like a manager who approves reports without reading them, a student who accepts AI's answers supervises thinking rather than doing it. It is also evident within a classroom setting. When Fritts questions students she suspects have written certain papers, "a lot of times they can't" engage in a discussion regarding them (<a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">de Sam Lazaro</a>).</p><p class="stance-p">I largely agree with this view, especially as a future CPA whose job will depend on catching errors. Although not all AI use is harmful, three studies of college students reached similar conclusions, so I am persuaded there is cause for concern. But if dependence is the danger, is AI itself the problem?</p>
+</div>
+<div class="aside">
+<figure id="fig1" style="margin:0">
+<div class="flow" role="img" aria-label="Figure 1: high AI dependence leads to weaker critical thinking, which leads to lower creativity; thinking orientation changes the first link">
+<div class="mod"><b>Thinking orientation</b><br>Outcome-oriented: the drop gets bigger<br>Process-oriented: the drop is blocked</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="step"><b>High AI dependence</b><span>accepts AI answers as is</span></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="step key"><b>Weaker critical thinking</b><span>less questioning and checking</span></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="step"><b>Lower creativity</b><span>lower expert-rated scores</span></div>
+</div>
+<figcaption class="cap">Figure 1. "AI Dependence Weakens Creativity by Weakening Critical Thinking First." Diagram by Preet Arora, based on Yuan et al.</figcaption>
+</figure>
+<div>
+<div class="player"><iframe src="https://embed.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking" title="Advait Sarkar: How to Stop AI from Killing Your Critical Thinking (TED)" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe></div>
+<p class="cap">Watch: Advait Sarkar, "How to Stop AI from Killing Your Critical Thinking" (TED, about 15 minutes). <a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">Open on TED</a></p>
+</div>
+<blockquote class="q"><p>"We've become middle managers for our own thoughts."</p><p class="cap">Advait Sarkar. Like a manager who approves reports without reading them, a student who accepts AI's answers supervises thinking rather than doing it.</p></blockquote>
+</div>
+</div></section>
+
+<section class="band" id="p2"><div class="wrap grid">
+<div class="text">
+<p class="label">Perspective 2</p>
+<h2>The problem is not AI, but how students use it</h2>
+<p>As Yuan and her colleagues put it, "the critical issue is not whether to use AI but how to use it" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>). Benabbes and their colleagues agree that AI's effect is "usage-dependent rather than inherently positive or negative" (<a href="https://journals.lagh-univ.dz/index.php/jskp/article/view/4562/4645">Benabbes et al.</a>). Students who used AI more than average reported greater learning gains but scored lower on critical thinking independence (3.81 compared with 4.11 on a 5-point scale). The authors call this "a transition point at which AI moves from complementing self-regulated reasoning to partially substituting for it"; they called this the “threshold effect” (<a href="https://journals.lagh-univ.dz/index.php/jskp/article/view/4562/4645">Benabbes et al.</a>). This answers my research question: AI stops aiding critical thinking when students stop regulating their own reasoning and let AI do it for them. <a href="#fig2">As Figure 2 shows</a>, in Yuan's third experiment, "an outcome orientation amplifies, while a process orientation buffers, the negative effects of AI dependence" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>). Similarly, those highly engaged with AI achieved a lower creativity score (2.99) when being outcome-oriented and a higher score (4.40) when being process-oriented (1 to 7 scale).</p>
+<p>Sarkar demonstrates how this can be applied. His team's prototype lets a person continue to analyze and form their own points while the AI offers opposing points and identifies errors. Good tools, he argues, depend on "ensuring that the tool preserves material engagement, offers productive resistance, and scaffolds metacognition" (<a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">Sarkar</a>). Benabbes et al. similarly describe AI at its best as "a cognitive scaffold": a temporary support for students' thinking, not a replacement for it. Ohio State student Rachel Gervais also applies this method. She uses A.I. to create test questions as “I like to use A.I. just for a deeper understanding” (<a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">de Sam Lazaro</a>). I most relate to this approach. However, the process orientation in Yuan's research came from a brief instruction and may not last, so colleges must embed it in their teaching. If how students use AI matters most, who should shape that use: a ban or better teaching?</p>
+</div>
+<div class="aside">
+<div class="card bars">
+<div class="bar"><h3>The threshold effect</h3>
+<p class="cap" style="margin:0 0 10px">Average scores on a 5-point scale, 179 university students, split at average AI use (Benabbes et al.)</p>
+<p class="label" style="font-size:14px">Critical thinking independence</p>
+<div class="row"><span>Below-average use</span><div class="track"><div class="fill" style="width:82.2%"></div></div><b>4.11</b></div>
+<div class="row"><span>Above-average use</span><div class="track"><div class="fill hot" style="width:76.2%"></div></div><b>3.81</b></div>
+<p class="label" style="font-size:14px;margin-top:10px">Perceived learning gains</p>
+<div class="row"><span>Below-average use</span><div class="track"><div class="fill" style="width:72.4%"></div></div><b>3.62</b></div>
+<div class="row"><span>Above-average use</span><div class="track"><div class="fill hot" style="width:80%"></div></div><b>4.00</b></div>
+<p class="cap">Heavier users feel they learn more while their independent thinking drops: "a transition point at which AI moves from complementing self-regulated reasoning to partially substituting for it."</p>
+</div>
+</div>
+<figure id="fig2" class="card" style="margin:0">
+<div class="fig" id="hero" role="img" aria-label="Figure 2: with high AI dependence, outcome-oriented students' critical thinking fell from 3.43 to 3.16 while process-oriented students held steady at 3.53 to 3.61"><svg id="heroSvg"></svg></div>
+<figcaption class="cap">Figure 2. "Process-Oriented Students Kept Their Critical Thinking Even with Heavy AI Use." Chart by Preet Arora, data from Yuan et al., Study 3. Average critical thinking score (1 to 5 scale) of 160 university students in Yuan et al.'s third experiment. Only the outcome-oriented drop is statistically significant.</figcaption>
+</figure>
+<div class="card bars">
+<div class="bar"><h3>Creativity of heavy AI users</h3>
+<p class="cap" style="margin:0 0 10px">Expert-rated creativity on a 1 to 7 scale (Yuan et al., Study 3)</p>
+<div class="row"><span>Outcome-oriented</span><div class="track"><div class="fill" style="width:42.7%"></div></div><b>2.99</b></div>
+<div class="row"><span>Process-oriented</span><div class="track"><div class="fill hot" style="width:62.9%"></div></div><b>4.40</b></div>
+</div>
+</div>
+<blockquote class="q"><p>"Ensuring that the tool preserves material engagement, offers productive resistance, and scaffolds metacognition."</p><p class="cap">Sarkar's three principles for AI that strengthens thinking. Benabbes et al. use the same image, calling AI at its best "a cognitive scaffold."</p></blockquote>
+</div>
+</div></section>
+
+<section class="band alt" id="p3"><div class="wrap grid">
+<div class="text">
+<p class="label">Perspective 3</p>
+<h2>Ban it or teach it? Where the two sides meet</h2>
+<p>AI is difficult to monitor and the technology used to do so is inconsistent. Colleges should thus provide AI education and set students work which promotes independent thinking and which students can then utilise AI for. Some professors continue to advocate a ban and do so for important reasons. In a <a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">PBS NewsHour video segment</a>, Fritts describes how she enforces a zero tolerance policy and interviews students to assess their understanding of their work. Nevertheless, she claims that enforcing it "has sometimes made teaching feel like policing" (<a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">de Sam Lazaro</a>). Fritts is not alone, a Philosophy professor <a href="https://www.timeshighereducation.com/campus/why-i-ban-ai-use-writing-assignments">James Stacey Taylor</a> of The College of New Jersey bans AI in his lower-level writing courses, arguing that "allowing AI use for student writing assignments is a mistake" because students must learn to analyze arguments and form their own objections (<a href="https://www.timeshighereducation.com/campus/why-i-ban-ai-use-writing-assignments">Taylor</a>).</p><p>Alongside monitoring issues, there are also problems with the detectors. As one vice provost recognises, "the technology is outpacing our ability to detect it." Ashley Dunn, an LSU senior, was flagged after a detector scanned her British literature essay. After talking with her professor, she received an A, but when she shared her story on TikTok, many students replied that they had been flagged too and received zeros or failed the class (<a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">de Sam Lazaro</a>).</p><p>Conversely, Ohio State requires all undergraduates to learn about AI. As Professor Lori Kendall states, "they're going to use it anyway." Provost Ravi Bellamkonda adds, "The trick is to figure out, like any human interaction with technology, what can be off-loaded to technology and what do we need to add the value to?" (<a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">de Sam Lazaro</a>).</p><p>Despite their contrasting views, both sides agree that students should think independently. Yuan's team found that "the intervention effect does not require complete AI abstinence" and recommend "reflective integration rather than prohibition" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>). Similarly, Galindo-Domínguez et al. advise AI education and independent work before AI use.</p><p class="stance-p">I support the blending method but agree with the supporters of the ban that students should think for themselves first. A critic might argue that heavy workloads, not mindset, push students toward AI. Yet this is another reason to move the “think first” step into class time, where students are not racing deadlines. Taylor's students, for example, draft their responses by hand in class, which he says "slows things down and encourages thought" (<a href="https://www.timeshighereducation.com/campus/why-i-ban-ai-use-writing-assignments">Taylor</a>). As an aspiring accountant, I may use AI to sort a client's expenses, but if it labels a personal expense as a business deduction, I am responsible for catching that error before the return is filed. A ban would not prepare me for that. Instead, colleges should teach AI literacy and evaluate students' thinking, not just their end products.</p>
+</div>
+<div class="aside">
+<div>
+<div class="player"><iframe src="https://www.youtube.com/embed/rbCQKODKv1o" title="PBS NewsHour: How artificial intelligence is reshaping college for students and professors" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="cap">Watch: PBS NewsHour, "How Artificial Intelligence Is Reshaping College for Students and Professors," reported by Fred de Sam Lazaro (about 9 minutes). <a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">Open on PBS</a></p>
+</div>
+<div class="vs">
+<div class="card"><h3>Ban it</h3><ul><li>Megan Fritts: strict no-AI policy, but enforcing it "has sometimes made teaching feel like policing"</li><li><a href="https://www.timeshighereducation.com/campus/why-i-ban-ai-use-writing-assignments">James Stacey Taylor</a>: handwritten drafts in class</li><li>Problem: detectors flag innocent students</li></ul></div>
+<div class="card"><h3>Teach it</h3><ul><li>Ohio State requires all undergraduates to learn AI</li><li>Lori Kendall: "they're going to use it anyway"</li><li>Ravi Bellamkonda: decide "what can be off-loaded to technology"</li></ul></div>
+<div class="card common"><h3>Common ground</h3><ul><li>Students should think for themselves first</li><li>Yuan et al.: "the intervention effect does not require complete AI abstinence"</li><li>Recommendation: "reflective integration rather than prohibition"</li></ul></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="conclusion"><div class="wrap grid">
+<div class="text">
+<p class="label">Conclusion</p>
+<h2>A tool that makes you think</h2>
+<p>This research has also altered my understanding of technology. Students do not lose critical thinking simply by using AI; they lose it when they let AI think for them. Benabbes et al. describe "a threshold effect through which generative AI shifts from a cognitive scaffold to a partial substitute", though no study has yet tied this line to a specific amount of use, and most research has examined one university at one point in time. Students can attempt work first, then ask AI to test and question them, "treating AI as a starting point for thinking rather than an endpoint" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Yuan et al.</a>). Professors can assess both process and output; even in large classes, short handwritten drafts or brief AI critique logs are quick to check. Colleges can teach students to use AI appropriately rather than relying on detection programs, and researchers should follow students across whole semesters. Sarkar asks every student: "What would you rather have? A tool that thinks for you, or a tool that makes you think?" (<a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">Sarkar</a>). The choice is ours, and it starts with thinking before we type a prompt.</p>
+</div>
+<div class="aside">
+<div class="vs">
+<div class="card"><h3>AI as a scaffold</h3><ul><li>Attempt the work first</li><li>Ask AI to test and question you</li><li>Treat AI as "a starting point for thinking rather than an endpoint"</li></ul></div>
+<div class="card"><h3>AI as a substitute</h3><ul><li>Ask AI for finished answers</li><li>Accept output without checking</li><li>Focus only on the end result</li></ul></div>
+</div>
+<blockquote class="q"><p>"What would you rather have? A tool that thinks for you, or a tool that makes you think?"</p><p class="cap">Advait Sarkar, closing his TED Talk</p></blockquote>
+</div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<div class="src">
+<div class="card"><p class="kind">Peer-reviewed article</p><p>"The Impact of Generative AI Dependence on University Students' Creativity: The Mediating Role of Critical Thinking and the Moderating Role of Thinking Orientation"</p><p class="meta">Fang Yuan, Chunlei Liu, and Jiaqin Yang · Journal of Intelligence, 2026</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13514692/">Read the full article</a></div>
+<div class="card"><p class="kind">Peer-reviewed article</p><p>"Generative AI and Critical Thinking in Political Science Higher Education: Exploring the Threshold Effect"</p><p class="meta">Ines Benabbes, Hamza Ghoul, and Loukmane Meghraoui · Journal of Science and Knowledge Perspectives, vol. 6, no. 1, 2026</p><a href="https://journals.lagh-univ.dz/index.php/jskp/article/view/4562/4645">Read the full article</a></div>
+<div class="card"><p class="kind">Peer-reviewed article</p><p>"Brains on Copy-Paste Mode? A Mixed-Methods Study on the Relationship Between Generative Artificial Intelligence Use and Students' Critical Thinking Skills"</p><p class="meta">Héctor Galindo-Domínguez et al. · Thinking Skills and Creativity, 2026</p><a href="https://doi.org/10.1016/j.tsc.2026.102385">Read the full article</a></div>
+<div class="card"><p class="kind">TED Talk</p><p>"How to Stop AI from Killing Your Critical Thinking"</p><p class="meta">Advait Sarkar · TED, 2025</p><a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">Watch the talk</a></div>
+<div class="card"><p class="kind">Educational video</p><p>"How Artificial Intelligence Is Reshaping College for Students and Professors"</p><p class="meta">PBS NewsHour, reported by Fred de Sam Lazaro · 2025</p><a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">Watch the segment</a></div>
+<div class="card"><p class="kind">Opinion piece (ban side)</p><p>"Why I Ban AI Use for Writing Assignments"</p><p class="meta">James Stacey Taylor, The College of New Jersey · Times Higher Education, 2024</p><a href="https://www.timeshighereducation.com/campus/why-i-ban-ai-use-writing-assignments">Read the article</a></div>
+<div class="card"><p class="kind">Survey report</p><p>"Survey: 86% of Students Already Use AI in Their Studies"</p><p class="meta">Rhea Kelly · Campus Technology, 2024</p><a href="https://campustechnology.com/articles/2024/08/28/survey-86-of-students-already-use-ai-in-their-studies.aspx">Read the article</a></div>
+</div>
+</div></section>
+
+<section class="band" id="works-cited"><div class="wrap cited">
+<h2>Works Cited</h2>
+<p>Benabbes, Ines, et al. “Generative AI and Critical Thinking in Political Science Higher Education: Exploring the Threshold Effect.” Journal of Science and Knowledge Perspectives, vol. 6, no. 1, 2026, pp. 185–209, <a href="https://journals.lagh-univ.dz/index.php/jskp/article/view/4562/4645">journals.lagh-univ.dz/index.php/jskp/article/view/4562/4645</a>.</p><p>de Sam Lazaro, Fred, reporter. "How Artificial Intelligence Is Reshaping College for Students and Professors." PBS News Hour, PBS, 25 Nov. 2025, <a href="https://www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors">www.pbs.org/newshour/show/how-artificial-intelligence-is-reshaping-college-for-students-and-professors</a>.</p><p>Galindo-Domínguez, Héctor, et al. "Brains on Copy-Paste Mode? A Mixed-Methods Study on the Relationship Between Generative Artificial Intelligence Use and Students' Critical Thinking Skills." Thinking Skills and Creativity, 2026, article 102385, <a href="https://doi.org/10.1016/j.tsc.2026.102385">https://doi.org/10.1016/j.tsc.2026.102385</a>.</p><p>Kelly, Rhea. "Survey: 86% of Students Already Use AI in Their Studies." Campus Technology, 28 Aug. 2024, <a href="https://campustechnology.com/articles/2024/08/28/survey-86-of-students-already-use-ai-in-their-studies.aspx">campustechnology.com/articles/2024/08/28/survey-86-of-students-already-use-ai-in-their-studies.aspx</a>.</p><p>Sarkar, Advait. "How to Stop AI from Killing Your Critical Thinking." TED, Nov. 2025, <a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking</a>.</p><p>Taylor, James Stacey. "Why I Ban AI Use for Writing Assignments." Times Higher Education, 12 July 2024, <a href="https://www.timeshighereducation.com/campus/why-i-ban-ai-use-writing-assignments">www.timeshighereducation.com/campus/why-i-ban-ai-use-writing-assignments</a>.</p><p>Yuan, Fang, et al. "The Impact of Generative AI Dependence on University Students' Creativity: The Mediating Role of Critical Thinking and the Moderating Role of Thinking Orientation." Journal of Intelligence, vol. 14, no. 8, 2026, article 168, <a href="https://doi.org/10.3390/jintelligence14080168">https://doi.org/10.3390/jintelligence14080168</a>.</p>
+<p class="cap" style="text-indent:0;padding-left:0">Figure 1. "AI Dependence Weakens Creativity by Weakening Critical Thinking First." Diagram by Preet Arora, based on Yuan et al.<br>Figure 2. "Process-Oriented Students Kept Their Critical Thinking Even with Heavy AI Use." Chart by Preet Arora, data from Yuan et al., Study 3.</p>
+</div></section>
+
+<section class="band alt" id="reflection"><div class="wrap refl">
+<h2>Reflection</h2>
+<p>My general topic of interest was university students and their relationship with technology, for example, social media, sleep and screens. I decided to focus on AI and critical thinking as these are both relevant to my student experience and my future career as an accountant. Although initially I asked whether AI negatively impacts on someone’s critical thinking, I realised that my question needed to be more in-depth. Therefore I included a further element to my research question – at what stage does AI cease to aid someone’s critical thinking and then begin to substitute for it? This was the core message that I wanted to convey in my essay.</p><p>Throughout my research I learnt how to be discerning. I conducted research using Rutgers Libraries and free databases to locate peer-reviewed research. I discounted some sources as they were not relevant. A general article on issues with AI in education referred only perfunctorily to critical thinking. Further research was on the use of AI by young children to paint and so was not suitable for my topic. Finally, I identified a non-peer reviewed news article from a university source which provided a summary of research. However, I retained the three studies which analysed university students’ critical thinking as these allowed me to analyse data. For my videos, I substituted an interview discussing brain scanning with the PBS NewsHour video as it illustrated the differing points of view of actual university students and professors.</p><p>As my essay is for a public audience I aimed to write it in a journalistic, rather than scientific, style. I began my essay with a provoking question to engage my audience. I also explained key concepts such as “AI dependence” and “thinking orientation” in an accessible manner. Furthermore, I included subheadings to structure my essay and enable my audience to easily recognise the three different viewpoints. I converted data from research into language that a typical student would understand; for instance, I contrasted using AI to complete work and using it for self-testing.</p><p>Utilising a variety of media enabled me to effectively convey my viewpoint. The images illustrated information that would otherwise have been explained in a paragraph. Figure 1 demonstrates how AI dependence negatively influences a person’s creativity via their critical thinking. Figure 2 explains how a process mind-set is beneficial for students. Furthermore, Sarkar’s TED Talk enabled me to visually demonstrate effective AI utilisation via his live demonstration. The PBS video enhanced my essay by incorporating human elements. For instance, it featured a professor who felt she was “policing” and a student who was wrongly flagged up by a detector. This created a sense of authenticity. Overall, alongside informing my audience, the media I used enabled people to visualise the decision they continually face when accessing a chatbot.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<span>Preet Arora · Rutgers Business School · College Writing, Fall 2026</span>
+<span>Figures and charts by Preet Arora, data from Yuan et al. (2026) and Benabbes et al. (2026)</span>
+</div></footer>
+
+<script>
+{
+  const dots = document.getElementById('dots');
+  dots.innerHTML = Array.from({length: 100}, (_, i) => '<i class="' + (i < 86 ? 'on' : '') + '"></i>').join('');
+  const rows = [
+    {slug:'outcome', name:'Outcome-oriented', short:'Outcome', low:3.43, high:3.16},
+    {slug:'process', name:'Process-oriented', short:'Process', low:3.53, high:3.61}
+  ];
+  const s = document.getElementById('heroSvg');
+  const box = document.getElementById('hero');
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    const narrow = W < 460;
+    const ml = narrow ? 52 : 70, mr = narrow ? 86 : 150, y0 = 26, yb = H - 44;
+    const lo = 3.0, hi = 3.75;
+    const y = v => yb - (v - lo) / (hi - lo) * (yb - y0);
+    const xL = ml, xH = W - mr;
+    let out = '';
+    [xL, xH].forEach(x => { out += '<line x1="' + x + '" x2="' + x + '" y1="' + y0 + '" y2="' + yb + '" stroke="#3d2c44"/>'; });
+    out += '<text x="' + xL + '" y="' + (H - 12) + '" text-anchor="middle" fill="#cdbfd3" font-size="13">' + (narrow ? 'Low AI use' : 'Low AI dependence') + '</text>';
+    out += '<text x="' + xH + '" y="' + (H - 12) + '" text-anchor="middle" fill="#cdbfd3" font-size="13">' + (narrow ? 'High AI use' : 'High AI dependence') + '</text>';
+    rows.forEach(r => {
+      const c = r.slug === 'process' ? '#ff8fa3' : '#8f7aa8';
+      const w = r.slug === 'process' ? 5 : 3;
+      out += '<line class="draw" x1="' + xL + '" y1="' + y(r.low) + '" x2="' + xH + '" y2="' + y(r.high) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>';
+      out += '<circle cx="' + xL + '" cy="' + y(r.low) + '" r="7" fill="' + c + '"/><circle cx="' + xH + '" cy="' + y(r.high) + '" r="7" fill="' + c + '"/>';
+      out += '<text x="' + (xL - 14) + '" y="' + (y(r.low) + 5) + '" text-anchor="end" fill="#fbf6fa" font-size="14">' + r.low.toFixed(2) + '</text>';
+      out += '<text x="' + (xH + 14) + '" y="' + (y(r.high) + 5) + '" fill="#fbf6fa" font-size="14">' + r.high.toFixed(2) + '</text>';
+      out += '<text x="' + (xH + (narrow ? 14 : 56)) + '" y="' + (y(r.high) + (narrow ? 22 : 5)) + '" fill="' + c + '" font-size="14" font-weight="600">' + (narrow ? r.short : r.name) + '</text>';
+    });
+    s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    s.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(box);
+}
+</script>
+</body>
+</html>
